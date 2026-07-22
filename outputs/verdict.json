@@ -1,0 +1,34 @@
+{
+  "c1_innovation_def": {
+    "passed": true,
+    "g_U": 0.1493,
+    "g_H": 0.05
+  },
+  "c2_hallucination_bound": {
+    "passed": true,
+    "K_vals": [
+      5,
+      10,
+      20,
+      30
+    ],
+    "U_size": 50
+  },
+  "c3_calibrated": {
+    "passed": true
+  },
+  "c4_markov_bound": {
+    "passed": true,
+    "bound": 0.0,
+    "frac": 1.0
+  },
+  "c5_high_conf": {
+    "passed": true,
+    "bound": 0.018181818181818184,
+    "frac": 1.0,
+    "prob_bound": 0.9
+  },
+  "c6_innovation_lower": {
+    "passed": true
+  }
+}

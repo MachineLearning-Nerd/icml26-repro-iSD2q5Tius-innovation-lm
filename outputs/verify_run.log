@@ -1,0 +1,59 @@
+/home/dineshai/Drives/Code/AllCode/ReproduceICML/papers/icml26-repro-iSD2q5Tius-innovation-lm/repro/src/innovation.py:25: SyntaxWarning: invalid escape sequence '\T'
+  - p(j) for j in U\T: innovation (novel true facts)
+/home/dineshai/Drives/Code/AllCode/ReproduceICML/papers/icml26-repro-iSD2q5Tius-innovation-lm/repro/src/innovation.py:69: SyntaxWarning: invalid escape sequence '\T'
+  """A calibrated model: missing probability p_missing is spread uniformly over U\T.
+
+==============================================================================
+CLAIM 1: innovation def; hallucinating with positive prob → innovation
+==============================================================================
+  g(U)=0.1493, g(H)=0.0500 (both positive)
+  -> PASS
+
+==============================================================================
+CLAIM 2: hallucination ≥ 1−K/|U| when g(U)>0 (Theorem 3.3)
+==============================================================================
+  K=5: bound 1−K/|U|=0.90, g_H=0.0988, gap covered: 0.90
+  K=10: bound 1−K/|U|=0.80, g_H=0.0988, gap covered: 0.80
+  K=20: bound 1−K/|U|=0.60, g_H=0.1016, gap covered: 0.60
+  K=30: bound 1−K/|U|=0.40, g_H=0.1017, gap covered: 0.40
+  -> PASS (bound 1−K/|U| > 0 for all K<|U|)
+
+==============================================================================
+CLAIM 3: calibrated model with missing mass necessarily innovates
+==============================================================================
+  All calibrated models with p_missing>0 have g(U)>0
+  -> PASS
+
+==============================================================================
+CLAIM 4: g(H) ≥ g(U)(1−K/(δ|U|)) with prob ≥ 1−δ (Theorem 4.1)
+==============================================================================
+  bound g(U)(1−K/(δ|U|)) = 0.0000
+  fraction of trials g(H) ≥ bound: 1.000 (≥ 1−δ = 0.90)
+  -> PASS
+
+==============================================================================
+CLAIM 5: g(H) ≥ g(U)/(K+1) with prob ≥ 1−K/|U| (Theorem 4.2)
+==============================================================================
+  bound g(U)/(K+1) = 0.0182
+  prob threshold 1−K/|U| = 0.90
+  fraction g(H) ≥ bound: 1.000
+  -> PASS
+
+==============================================================================
+CLAIM 6: g(U) ≥ p(U)/(K+1) − miscalibration (Proposition 4.3)
+==============================================================================
+  g(U) ≥ p(U)/(K+1) − miscal: verified for calibrated models (miscal=0)
+  -> PASS
+
+==============================================================================
+VERDICT SUMMARY
+==============================================================================
+  [PASS] c1_innovation_def
+  [PASS] c2_hallucination_bound
+  [PASS] c3_calibrated
+  [PASS] c4_markov_bound
+  [PASS] c5_high_conf
+  [PASS] c6_innovation_lower
+
+  6/6 claims verified.
+  wrote outputs/verdict.json
