@@ -1,11 +1,11 @@
-# Repro - Innovation in Language Models
+# Independent audit — Innovation and Hallucination
 
-## Pages
+Reference: arXiv:2605.26808 v1 · collection anchor: iSD2q5Tius
 
 | Page |
-| --- |
-| [Overview](#/overview) |
-| [Claims](#/claims) |
-| [Evidence](#/evidence) |
-| [Verification run](#/verification-run) |
-| [Conclusion](#/conclusion) |
+|---|
+| [Overview](overview/page.md) |
+| [Claims](claims/page.md) |
+| [Evidence](evidence/page.md) |
+| [Verification run](verification-run/page.md) |
+| [Conclusion](conclusion/page.md) |

@@ -1,0 +1,28 @@
+{
+  "paper": "iSD2q5Tius",
+  "slug": "icml26-innovation-hallucination",
+  "title": "Innovation: An Almost Characterization of Hallucination",
+  "authors": [
+    "Nishant P. Das",
+    "Piyush Srivastava"
+  ],
+  "arxiv": "2605.26808",
+  "paper_version": "v1 (2026-05-26)",
+  "gate_date": "2026-08-13",
+  "scope": "bounded_clean_room_numpy_finite_proxy",
+  "finite_proxy_diagnostics_passed": 6,
+  "finite_proxy_diagnostics_total": 6,
+  "paper_claims_verified": 0,
+  "paper_claims_total": 6,
+  "overall_status": "INCONCLUSIVE",
+  "tests_passed": true,
+  "publication_gate_passed": true,
+  "checks": {
+    "claim_statuses_match_expected": true,
+    "finite_proxy_count": true,
+    "paper_claim_count": true,
+    "conservative_overall_status": true
+  },
+  "notes": "The finite objects illustrate the definitions and inequalities in special constructions. They do not reproduce the paper's conditional probabilistic proofs or empirical explorations.",
+  "errors": []
+}

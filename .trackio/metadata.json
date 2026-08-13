@@ -1,9 +1,18 @@
 {
   "paper_arxiv": "2605.26808",
+  "paper_version": "v1 (2026-05-26)",
   "paper_orid": "iSD2q5Tius",
+  "title": "Innovation: An Almost Characterization of Hallucination",
+  "authors": [
+    "Nishant P. Das",
+    "Piyush Srivastava"
+  ],
+  "author_code": "https://github.com/nishantpratimdas/innovation-empirical-explorations",
   "tags": [
     "icml2026-repro",
-    "paper-iSD2q5Tius"
+    "paper-iSD2q5Tius",
+    "finite-proxy-audit"
   ],
-  "last_page": "conclusion"
+  "last_page": "overview",
+  "overall_status": "INCONCLUSIVE"
 }

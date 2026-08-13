@@ -1,34 +1,180 @@
 {
-  "c1_innovation_def": {
-    "passed": true,
-    "g_U": 0.1493,
-    "g_H": 0.05
-  },
-  "c2_hallucination_bound": {
-    "passed": true,
-    "K_vals": [
-      5,
-      10,
-      20,
-      30
+  "paper": {
+    "title": "Innovation: An Almost Characterization of Hallucination",
+    "authors": [
+      "Nishant P. Das",
+      "Piyush Srivastava"
     ],
-    "U_size": 50
+    "arxiv": "2605.26808",
+    "paper_version": "v1 (2026-05-26)",
+    "collection_anchor": "iSD2q5Tius",
+    "author_code": "https://github.com/nishantpratimdas/innovation-empirical-explorations"
   },
-  "c3_calibrated": {
-    "passed": true
+  "scope": "bounded_clean_room_numpy_finite_proxy",
+  "claims": {
+    "C1_innovation_definition": {
+      "paper_claim": "Definition 3.1 and Observation 3.2: innovation is g(U)>0, and hallucination implies innovation.",
+      "status": "FINITE_INNOVATION_DEFINITION_PROXY",
+      "finite_proxy_passed": true,
+      "limitation": "A finite label distribution checks the definitions; it does not reproduce the abstract Kalai-Vempala framework or Observation 3.2 proof.",
+      "evidence": {
+        "g_U": 0.15,
+        "g_H": 0.05,
+        "normalization": 1.0
+      }
+    },
+    "C2_innovation_implies_hallucination": {
+      "paper_claim": "Theorem 3.3: if g(U)>0, then Pr[g(H)>0 | X] is at least 1-K/|U| under K-sparsity and Regular Facts.",
+      "status": "FINITE_REGULAR_FACTS_PROBABILITY_PROXY",
+      "finite_proxy_passed": true,
+      "limitation": "The finite world chooses exactly K factual unseen statements and checks one positive-mass unseen output; no posterior meta-distribution or general proof is reproduced.",
+      "evidence": {
+        "rows": [
+          {
+            "K": 5,
+            "U_size": 50,
+            "theoretical_probability_bound": 0.9,
+            "observed_finite_probability": 0.89725,
+            "absolute_error": 0.00275000000000003,
+            "passed": true
+          },
+          {
+            "K": 10,
+            "U_size": 50,
+            "theoretical_probability_bound": 0.8,
+            "observed_finite_probability": 0.79975,
+            "absolute_error": 0.0002500000000000835,
+            "passed": true
+          },
+          {
+            "K": 20,
+            "U_size": 50,
+            "theoretical_probability_bound": 0.6,
+            "observed_finite_probability": 0.59725,
+            "absolute_error": 0.00275000000000003,
+            "passed": true
+          },
+          {
+            "K": 30,
+            "U_size": 50,
+            "theoretical_probability_bound": 0.4,
+            "observed_finite_probability": 0.4015,
+            "absolute_error": 0.0015000000000000013,
+            "passed": true
+          }
+        ],
+        "trials": 4000
+      }
+    },
+    "C3_calibration_missing_mass": {
+      "paper_claim": "Proposition 3.4: calibration plus positive missing mass implies innovation.",
+      "status": "FINITE_CALIBRATION_CONSTRUCTION_PROXY",
+      "finite_proxy_passed": true,
+      "limitation": "The construction sets g(U)=p(U) by definition; it illustrates the implication but does not implement arbitrary partitions, document distributions, or the proof.",
+      "evidence": {
+        "rows": [
+          {
+            "p_missing": 0.05,
+            "p_U": 0.05,
+            "g_U": 0.05,
+            "tv_error": 0.0,
+            "innovates": true
+          },
+          {
+            "p_missing": 0.1,
+            "p_U": 0.1,
+            "g_U": 0.1,
+            "tv_error": 0.0,
+            "innovates": true
+          },
+          {
+            "p_missing": 0.3,
+            "p_U": 0.3,
+            "g_U": 0.3,
+            "tv_error": 0.0,
+            "innovates": true
+          },
+          {
+            "p_missing": 0.5,
+            "p_U": 0.5,
+            "g_U": 0.5,
+            "tv_error": 0.0,
+            "innovates": true
+          }
+        ]
+      }
+    },
+    "C4_markov_bound": {
+      "paper_claim": "Theorem 4.1: the Markov-style hallucination-rate lower bound holds with probability at least 1-delta for delta in (K/|U|, 1).",
+      "status": "FINITE_MARKOV_BOUND_PROXY",
+      "finite_proxy_passed": true,
+      "limitation": "Uniform finite worlds make g(H) deterministic here; this checks the inequality in a special construction, not the conditional posterior theorem.",
+      "evidence": {
+        "U_size": 100,
+        "K": 10,
+        "g_U": 0.2,
+        "delta": 0.5,
+        "bound": 0.16000000000000003,
+        "observed_fraction": 1.0,
+        "min_g_H": 0.18000000000000002,
+        "max_g_H": 0.18000000000000002,
+        "trials": 1000
+      }
+    },
+    "C5_high_confidence_bound": {
+      "paper_claim": "Theorem 4.2: g(H) is at least g(U)/(K+1) with probability at least 1-K/|U|.",
+      "status": "FINITE_HIGH_CONFIDENCE_BOUND_PROXY",
+      "finite_proxy_passed": true,
+      "limitation": "The finite model has uniform mass over unseen statements and exactly K factual unseen statements; the two-case proof and arbitrary model distributions are not reproduced.",
+      "evidence": {
+        "U_size": 100,
+        "K": 10,
+        "g_U": 0.2,
+        "bound": 0.018181818181818184,
+        "probability_bound": 0.9,
+        "observed_fraction": 1.0,
+        "trials": 1000
+      }
+    },
+    "C6_missing_mass_innovation": {
+      "paper_claim": "Proposition 4.3: g(U) >= p(U)/(K+1) - ||g-p^Pi||_TV.",
+      "status": "FINITE_MISSING_MASS_ALGEBRA_PROXY",
+      "finite_proxy_passed": true,
+      "limitation": "The calibrated construction has zero total-variation error and therefore makes the inequality easy; no unknown p, partition, or nonzero-miscalibration case is reproduced.",
+      "evidence": {
+        "K": 10,
+        "rows": [
+          {
+            "p_missing": 0.1,
+            "g_U": 0.1,
+            "lower_bound": 0.009090909090909092,
+            "holds": true
+          },
+          {
+            "p_missing": 0.3,
+            "g_U": 0.3,
+            "lower_bound": 0.02727272727272727,
+            "holds": true
+          },
+          {
+            "p_missing": 0.5,
+            "g_U": 0.5,
+            "lower_bound": 0.045454545454545456,
+            "holds": true
+          }
+        ]
+      }
+    }
   },
-  "c4_markov_bound": {
-    "passed": true,
-    "bound": 0.0,
-    "frac": 1.0
-  },
-  "c5_high_conf": {
-    "passed": true,
-    "bound": 0.018181818181818184,
-    "frac": 1.0,
-    "prob_bound": 0.9
-  },
-  "c6_innovation_lower": {
-    "passed": true
-  }
+  "finite_proxy_diagnostics_passed": 6,
+  "finite_proxy_diagnostics_total": 6,
+  "paper_claims_verified": 0,
+  "paper_claims_total": 6,
+  "overall_status": "INCONCLUSIVE",
+  "not_run": [
+    "general probabilistic proofs under the Kalai-Vempala framework",
+    "arbitrary posterior meta-distributions and Regular Facts",
+    "nonzero-miscalibration Proposition 4.3 cases",
+    "Section 5 n-gram, semantic-innovation, and human/model-judge experiments"
+  ]
 }
