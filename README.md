@@ -3,7 +3,7 @@
 Independent evidence audit for **Innovation: An Almost Characterization of
 Hallucination** by Nishant P. Das and Piyush Srivastava.
 
-Paper: [arXiv:2605.26808](https://arxiv.org/abs/2605.26808) ·
+Audit source: [arXiv:2605.26808v1](https://arxiv.org/abs/2605.26808v1) ·
 [HTML source](https://arxiv.org/html/2605.26808) ·
 [authors' empirical code](https://github.com/nishantpratimdas/innovation-empirical-explorations)
 

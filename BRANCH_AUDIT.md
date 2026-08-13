@@ -23,3 +23,7 @@ author and committer fields. Claude co-author trailers are removed.
 - The remote main tip matches the local tip.
 - Reachable commits identify MachineLearning-Nerd.
 - README.md and publication_gate.json are present on the remote.
+
+## Live verification
+
+The final remote audit confirmed repository name `icml26-innovation-hallucination`, default branch `main`, sole remote branch `main`, canonical paper homepage, README and gate publication, and MachineLearning-Nerd as both author and committer on all reachable commits.
