@@ -1,0 +1,81 @@
+{
+  "scope": "bounded_clean_room_numpy_finite_proxy",
+  "evidence_points_supported": 10,
+  "evidence_points_total": 12,
+  "paper_claims_verified": 0,
+  "paper_claims_total": 6,
+  "points": [
+    {
+      "id": "E1",
+      "status": "SUPPORTED",
+      "description": "Paper title, authors, arXiv identifier, and collection anchor are pinned.",
+      "source": "outputs/verdict.json:paper"
+    },
+    {
+      "id": "E2",
+      "status": "SUPPORTED",
+      "description": "The audited paper version is pinned to arXiv v1 dated 2026-05-26.",
+      "source": "outputs/verdict.json:paper.paper_version"
+    },
+    {
+      "id": "E3",
+      "status": "SUPPORTED",
+      "description": "The authors' empirical-code link and source boundary are recorded.",
+      "source": "outputs/verdict.json:paper.author_code and SOURCE_AUDIT.md"
+    },
+    {
+      "id": "E4",
+      "status": "SUPPORTED",
+      "description": "The finite innovation-definition proxy record is present.",
+      "source": "outputs/verdict.json:claims.C1_innovation_definition"
+    },
+    {
+      "id": "E5",
+      "status": "SUPPORTED",
+      "description": "The finite Regular Facts probability proxy record is present.",
+      "source": "outputs/verdict.json:claims.C2_innovation_implies_hallucination"
+    },
+    {
+      "id": "E6",
+      "status": "SUPPORTED",
+      "description": "The finite calibration construction record is present.",
+      "source": "outputs/verdict.json:claims.C3_calibration_missing_mass"
+    },
+    {
+      "id": "E7",
+      "status": "SUPPORTED",
+      "description": "The finite Markov-bound proxy record is present.",
+      "source": "outputs/verdict.json:claims.C4_markov_bound"
+    },
+    {
+      "id": "E8",
+      "status": "SUPPORTED",
+      "description": "The finite high-confidence proxy record is present.",
+      "source": "outputs/verdict.json:claims.C5_high_confidence_bound"
+    },
+    {
+      "id": "E9",
+      "status": "SUPPORTED",
+      "description": "The finite missing-mass algebra record is present.",
+      "source": "outputs/verdict.json:claims.C6_missing_mass_innovation"
+    },
+    {
+      "id": "E10",
+      "status": "SUPPORTED",
+      "description": "The structural gate and six-claim count are internally consistent.",
+      "source": "outputs/gate.json and publication_gate.json"
+    },
+    {
+      "id": "E11",
+      "status": "NOT_AVAILABLE",
+      "description": "General Kalai–Vempala probabilistic proofs are not available here.",
+      "source": "SOURCE_AUDIT.md"
+    },
+    {
+      "id": "E12",
+      "status": "NOT_AVAILABLE",
+      "description": "N-gram, semantic, and human/model-judge experiment outputs are not available.",
+      "source": "outputs/verdict.json:not_run"
+    }
+  ]
+}

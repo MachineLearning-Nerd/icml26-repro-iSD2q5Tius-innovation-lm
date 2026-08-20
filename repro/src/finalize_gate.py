@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUTS = ROOT / "outputs"
 VERDICT = OUTPUTS / "verdict.json"
+MANIFEST = ROOT / "EVIDENCE_MANIFEST.json"
 
 EXPECTED_STATUSES = {
     "C1_innovation_definition": "FINITE_INNOVATION_DEFINITION_PROXY",
@@ -23,8 +24,11 @@ EXPECTED_STATUSES = {
 def main() -> int:
     with VERDICT.open(encoding="utf-8") as handle:
         verdict = json.load(handle)
+    with MANIFEST.open(encoding="utf-8") as handle:
+        manifest = json.load(handle)
     claims = verdict.get("claims", {})
     errors = []
+
     for key, expected in EXPECTED_STATUSES.items():
         actual = claims.get(key, {}).get("status")
         if actual != expected:
@@ -39,6 +43,10 @@ def main() -> int:
         errors.append("paper-level claim total is not 6")
     if verdict.get("overall_status") != "INCONCLUSIVE":
         errors.append("overall status is not INCONCLUSIVE")
+    if manifest.get("evidence_points_supported") != 10:
+        errors.append("supported evidence-point count is not 10")
+    if manifest.get("evidence_points_total") != 12:
+        errors.append("evidence-point total is not 12")
 
     passed = not errors
     gate = {
@@ -54,7 +62,12 @@ def main() -> int:
         "finite_proxy_diagnostics_total": 6,
         "paper_claims_verified": 0,
         "paper_claims_total": 6,
+        "evidence_points_supported": manifest["evidence_points_supported"],
+        "evidence_points_total": manifest["evidence_points_total"],
         "overall_status": "INCONCLUSIVE",
+        "current_score_claim": False,
+        "publication_allowed": False,
+        "documentation_gate_passed": passed,
         "tests_passed": passed,
         "publication_gate_passed": passed,
         "checks": {
@@ -64,13 +77,17 @@ def main() -> int:
                 verdict.get("paper_claims_verified") == 0
                 and verdict.get("paper_claims_total") == 6
             ),
+            "evidence_point_count": (
+                manifest.get("evidence_points_supported") == 10
+                and manifest.get("evidence_points_total") == 12
+            ),
             "conservative_overall_status": verdict.get("overall_status")
             == "INCONCLUSIVE",
         },
         "notes": (
-            "The finite objects illustrate the definitions and inequalities in "
-            "special constructions. They do not reproduce the paper's "
-            "conditional probabilistic proofs or empirical explorations."
+            "The finite objects illustrate definitions and inequalities in "
+            "special constructions. They do not reproduce the conditional "
+            "probabilistic proofs or empirical explorations."
         ),
         "errors": errors,
     }
@@ -80,7 +97,8 @@ def main() -> int:
             handle.write("\n")
     print(
         f"Publication gate: {'PASS' if passed else 'FAIL'}; "
-        "finite proxies 6/6; paper claims 0/6; overall INCONCLUSIVE"
+        "finite proxies 6/6; paper claims 0/6; evidence points 10/12; "
+        "overall INCONCLUSIVE"
     )
     for error in errors:
         print(f"- {error}")

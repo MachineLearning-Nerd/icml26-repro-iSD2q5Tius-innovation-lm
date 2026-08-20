@@ -1,29 +1,35 @@
 # Branch and attribution audit — iSD2q5Tius
 
-## Target state
+## Canonical target
 
+- Repository: MachineLearning-Nerd/icml26-innovation-hallucination
+- Former local/repository name: icml26-repro-iSD2q5Tius-innovation-lm
 - Canonical branch: main
-- Legacy branch: master, removed after migration
-- Canonical repository name: icml26-innovation-hallucination
-- Legacy repository name: icml26-repro-iSD2q5Tius-innovation-lm
+- Published branches: main only
 - Collection anchor: iSD2q5Tius
+
+The source checkout before this documentation pass was
+4082303aa816cdd05b1b26caaaf300be4bbfcd5b. A recovery bundle was created at
+/tmp/icml26-innovation-before-history.0eCA6Q/icml26-innovation-before-history.bundle
+with SHA-256
+716c7a31ad06387007c14332f217206422fed4321192adde55cd5ac508f1607b.
 
 ## History policy
 
-The original collection snapshot is retained as provenance through a rewritten
-initial commit message that records its former 6/6 overclaim. The public
-reachable history uses MachineLearning-Nerd's GitHub no-reply identity for
-author and committer fields. Claude co-author trailers are removed.
+The original collection snapshot remains recoverable through the bundle. Its
+legacy message is retained as provenance, while the published reachable
+history uses this exact author and committer identity:
 
-## Verification checklist
+~~~text
+MachineLearning-Nerd <MachineLearning-Nerd@users.noreply.github.com>
+~~~
 
-- The local branch is main and tracks origin/main.
-- The remote default branch is main.
-- The remote has only main.
-- The remote main tip matches the local tip.
-- Reachable commits identify MachineLearning-Nerd.
-- README.md and publication_gate.json are present on the remote.
+No Claude co-author trailer is added. The collection anchor is retained only
+where it provides traceability.
 
-## Live verification
+## Verification contract
 
-The final remote audit confirmed repository name `icml26-innovation-hallucination`, default branch `main`, sole remote branch `main`, canonical paper homepage, README and gate publication, and MachineLearning-Nerd as both author and committer on all reachable commits.
+verify_final.py must confirm that local and remote branch sets contain only
+main, that main is the default branch, that all reachable commits use the
+canonical identity, that the standardized documentation package is present,
+and that paper-level claims remain 0/6 with publication disallowed.

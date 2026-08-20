@@ -1,0 +1,20 @@
+{
+  "scope": "bounded_clean_room_numpy_finite_proxy",
+  "overall_status": "INCONCLUSIVE",
+  "finite_proxy_diagnostics_passed": 6,
+  "finite_proxy_diagnostics_total": 6,
+  "evidence_points_supported": 10,
+  "evidence_points_total": 12,
+  "paper_claims_verified": 0,
+  "paper_claims_total": 6,
+  "current_score_claim": false,
+  "publication_allowed": false,
+  "claims": {
+    "C1": "FINITE_INNOVATION_DEFINITION_PROXY",
+    "C2": "FINITE_REGULAR_FACTS_PROBABILITY_PROXY",
+    "C3": "FINITE_CALIBRATION_CONSTRUCTION_PROXY",
+    "C4": "FINITE_MARKOV_BOUND_PROXY",
+    "C5": "FINITE_HIGH_CONFIDENCE_BOUND_PROXY",
+    "C6": "FINITE_MISSING_MASS_ALGEBRA_PROXY"
+  }
+}

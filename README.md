@@ -1,57 +1,65 @@
 # ICML 2026 — Innovation and Hallucination
 
-Independent evidence audit for **Innovation: An Almost Characterization of
-Hallucination** by Nishant P. Das and Piyush Srivastava.
+Independent, clean-room evidence audit of **Innovation: An Almost
+Characterization of Hallucination** by Nishant P. Das and Piyush Srivastava.
 
-Audit source: [arXiv:2605.26808v1](https://arxiv.org/abs/2605.26808v1) ·
-[HTML source](https://arxiv.org/html/2605.26808) ·
-[authors' empirical code](https://github.com/nishantpratimdas/innovation-empirical-explorations)
+- Repository: https://github.com/MachineLearning-Nerd/icml26-innovation-hallucination
+- Paper: https://arxiv.org/abs/2605.26808
+- HTML paper: https://arxiv.org/html/2605.26808
+- Authors' empirical code: https://github.com/nishantpratimdas/innovation-empirical-explorations
+- Version audited: arXiv v1, 2026-05-26
+- Collection anchor: iSD2q5Tius
 
 This repository is a clean-room audit of small finite constructions. It is not
-the authors' implementation and does not claim to reproduce the paper's
-conditional probabilistic framework or empirical experiments.
+the authors' implementation and does not reproduce the paper's conditional
+probabilistic framework or empirical experiments.
 
 ## Current result
 
-**Overall: INCONCLUSIVE**
+**Overall status: INCONCLUSIVE**
 
-- Finite deterministic diagnostics: **6/6 pass**
-- Paper-level claims independently verified: **0/6**
-- General posterior proofs and Section 5 n-gram/semantic/human-judge
-  experiments: **not reproduced**
+| Boundary | Result |
+|---|---:|
+| Finite deterministic proxy diagnostics | 6/6 pass |
+| Scoped evidence points | 10/12 supported |
+| Paper-level claims independently verified | 0/6 |
+| Current score claim | false |
+| Publication allowed | false |
 
-The machine-readable result is in publication_gate.json, outputs/verdict.json,
-and outputs/gate.json. A finite proxy pass means only that the stated special
-construction met its local condition.
+A finite proxy pass means only that a stated special construction met its local
+condition. It is not a theorem proof or a reproduction of the paper's
+experiments. This documentation pass did not run the NumPy diagnostic runner or
+the authors' empirical code; it preserved and audited the committed evidence in
+outputs/verdict.json.
 
 ## What the paper does
 
 The paper introduces innovation, the probability mass a model assigns to
-outcomes not observed in its training corpus. In the Kalai-Vempala framework,
+outcomes not observed in its training corpus. In the Kalai–Vempala framework,
 it relates innovation to hallucination under K-sparsity and Regular Facts,
 shows that calibration with missing mass implies innovation, and derives
 Markov-style and high-confidence hallucination lower bounds. Proposition 4.3
 links innovation back to missing mass and total-variation miscalibration.
 
 The paper also includes empirical explorations with n-gram models, semantic
-innovation, and human or model judges. Those data, posterior worlds, and
-experimental models are not present in this repository.
+innovation, and human or model judges. Those data, posterior worlds, models,
+and reported experimental outputs are not present in this repository.
 
 ## Claim-to-evidence ledger
 
-| ID | Paper result | Local evidence | Status | Important gap |
+| ID | Paper result | Evidence production path | Status | Boundary |
 |---|---|---|---|---|
-| C1 | Definition 3.1 and Observation 3.2 | Finite distribution has positive unseen and hallucination mass | FINITE_INNOVATION_DEFINITION_PROXY | No abstract-framework proof reproduction |
-| C2 | Theorem 3.3, innovation implies hallucination with high probability | A fixed positive-mass unseen statement is tested against finite regular worlds | FINITE_REGULAR_FACTS_PROBABILITY_PROXY | No posterior meta-distribution or general K-sparsity proof |
-| C3 | Proposition 3.4, calibration plus missing mass implies innovation | Several finite calibrated constructions set g(U) = p(U) > 0 | FINITE_CALIBRATION_CONSTRUCTION_PROXY | The construction is deliberately calibrated by definition |
-| C4 | Theorem 4.1, Markov-style hallucination lower bound | Uniform unseen mass and K factual unseen statements satisfy the bound for delta = 0.5 | FINITE_MARKOV_BOUND_PROXY | No conditional probability argument for arbitrary g and world distributions |
-| C5 | Theorem 4.2, high-confidence lower bound | The same finite regular-world construction satisfies g(H) >= g(U)/(K+1) | FINITE_HIGH_CONFIDENCE_BOUND_PROXY | Does not reproduce the theorem’s two-case proof |
-| C6 | Proposition 4.3, missing mass lower-bounds innovation | Zero-miscalibration finite constructions satisfy the arithmetic inequality | FINITE_MISSING_MASS_ALGEBRA_PROXY | No unknown p, arbitrary partition, or nonzero-miscalibration test |
+| C1 | Definition 3.1 and Observation 3.2: innovation is positive unseen mass and hallucination implies innovation | repro/src/verify_innovation.py:claim_c1 → outputs/verdict.json:claims.C1_innovation_definition | FINITE_INNOVATION_DEFINITION_PROXY | Finite labels only; no abstract-framework proof |
+| C2 | Theorem 3.3: innovation implies hallucination with high probability | repro/src/verify_innovation.py:claim_c2 → outputs/verdict.json:claims.C2_innovation_implies_hallucination | FINITE_REGULAR_FACTS_PROBABILITY_PROXY | Fixed finite worlds; no posterior meta-distribution or general proof |
+| C3 | Proposition 3.4: calibration plus missing mass implies innovation | repro/src/verify_innovation.py:claim_c3 → outputs/verdict.json:claims.C3_calibration_missing_mass | FINITE_CALIBRATION_CONSTRUCTION_PROXY | Calibration is imposed by construction |
+| C4 | Theorem 4.1: Markov-style hallucination lower bound | repro/src/verify_innovation.py:claim_c4 → outputs/verdict.json:claims.C4_markov_bound | FINITE_MARKOV_BOUND_PROXY | Uniform special construction; no conditional posterior theorem |
+| C5 | Theorem 4.2: high-confidence hallucination lower bound | repro/src/verify_innovation.py:claim_c5 → outputs/verdict.json:claims.C5_high_confidence_bound | FINITE_HIGH_CONFIDENCE_BOUND_PROXY | Uniform finite model; no two-case proof reproduction |
+| C6 | Proposition 4.3: missing mass lower-bounds innovation | repro/src/verify_innovation.py:claim_c6 → outputs/verdict.json:claims.C6_missing_mass_innovation | FINITE_MISSING_MASS_ALGEBRA_PROXY | Zero-miscalibration construction only |
 
-None of these finite labels means that the corresponding theorem has been
-independently verified.
+Every paper claim remains paper_claim_verified: false. “Pass” means only that
+the finite construction met its local condition.
 
-## How evidence is produced
+## How each claim is produced
 
 ~~~text
 finite fact model and regular-world constructions
@@ -63,42 +71,47 @@ finite fact model and regular-world constructions
        C1-C6 deterministic finite proxies
        outputs/verdict.json with claim limits and not-run list
   -> repro/src/finalize_gate.py
-       validates six status labels and conservative counts
+       metadata-only status, count, and evidence-manifest validation
   -> outputs/gate.json and publication_gate.json
-  -> .trackio/logbook
-       human-readable claim ledger
+       conservative documentation gate; publication_allowed=false
+  -> verify_final.py
+       repository, branch, identity, file, and gate consistency checks
 ~~~
 
-Run from the repository root:
-
-~~~bash
-python3 -m py_compile repro/src/innovation.py repro/src/verify_innovation.py repro/src/finalize_gate.py
-python3 repro/src/verify_innovation.py
-python3 repro/src/finalize_gate.py
-~~~
-
-The implementation uses NumPy only and does not import the authors' empirical
-code.
+The standardization workflow did not invoke verify_innovation.py. The existing
+finite records are bounded historical evidence and are not silently upgraded to
+paper-level results.
 
 ## Repository map
 
-- repro/src/innovation.py — finite fact distributions and special constructions.
+- docs or source text retained by the original audit and .trackio/logbook —
+  paper and claim notes.
+- repro/src/innovation.py — finite fact distributions and constructions.
 - repro/src/verify_innovation.py — six finite-proxy diagnostics.
-- repro/src/finalize_gate.py — publication-gate validator.
-- outputs/verdict.json — evidence, statuses, and limitations.
-- outputs/gate.json — generated gate result.
-- publication_gate.json — root-level publication summary.
-- .trackio/logbook — claim-by-claim audit pages.
-- GATE_READY.md — gate acceptance conditions.
-- STATUS.md — concise current status.
-- BRANCH_AUDIT.md — branch and attribution record.
+- repro/src/finalize_gate.py — metadata-only conservative gate validator.
+- outputs/verdict.json — raw evidence, statuses, and not-run list.
+- outputs/gate.json — generated structural gate result.
+- publication_gate.json — root-level gate summary.
+- CLAIM_EVIDENCE.md — claim-to-evidence contract.
+- REPORT.md — human-readable audit report.
+- SOURCE_AUDIT.md — source, version, and recovery boundary.
+- ENVIRONMENT.md — execution and dependency boundary.
+- EVIDENCE_MANIFEST.json — scoped evidence inventory.
+- claims.json and reproduction_verdicts.json — machine-readable summaries.
+- verify_final.py — dependency-light final-state verifier.
 
 ## Branch and attribution policy
 
-The canonical branch is main. The legacy master branch is removed after
-migration. Reachable commits use the MachineLearning-Nerd GitHub no-reply
-identity for both author and committer, with no Claude co-author trailer. The
-collection anchor iSD2q5Tius remains in metadata and filenames for traceability.
+The canonical repository is icml26-innovation-hallucination and the canonical
+branch is main; it is the sole published branch. The former local name was
+icml26-repro-iSD2q5Tius-innovation-lm. Reachable commits are normalized to:
+
+~~~text
+MachineLearning-Nerd <MachineLearning-Nerd@users.noreply.github.com>
+~~~
+
+The collection anchor remains in metadata and filenames for traceability. See
+BRANCH_AUDIT.md for the source tip and recovery-bundle checksum.
 
 ## Citation
 
@@ -111,10 +124,12 @@ collection anchor iSD2q5Tius remains in metadata and filenames for traceability.
 }
 ~~~
 
+The machine-readable citation is in CITATION.cff.
+
 ## Thank you
 
 Thank you to Nishant P. Das and Piyush Srivastava for making the paper and its
 empirical code available, and for isolating a clear notion of innovation for
 reasoning about hallucination. This independent audit is a transparent
 learning and reproducibility record, not a replacement for the authors'
-results.
+results. A standalone note is in AUTHOR_THANK_YOU.md.

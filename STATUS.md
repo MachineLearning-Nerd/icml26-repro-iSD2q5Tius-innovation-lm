@@ -10,27 +10,37 @@
 **Overall: INCONCLUSIVE**
 
 | Evidence unit | Result |
-|---|---|
-| Finite deterministic proxies | 6/6 passed |
+|---|---:|
+| Finite deterministic diagnostics | 6/6 passed |
+| Scoped evidence points | 10/12 supported |
 | Paper-level claims independently verified | 0/6 |
-| C1–C6 | special finite constructions only |
-| Section 5 empirical exploration | NOT_REPRODUCED |
+| Current score claim | false |
+| Publication allowed | false |
 
-The previous 6/6 VERIFIED wording was corrected because the old verifier
-tested special distributions, used generous checks, and did not implement the
-paper's conditional posterior framework.
+C1–C6 are finite special-construction proxies. None is counted as an
+independent verification of the corresponding framework theorem or empirical
+result.
 
-## Re-run
+## Claim statuses
+
+| Claim | Status |
+|---|---|
+| C1 innovation definition | FINITE_INNOVATION_DEFINITION_PROXY |
+| C2 Regular Facts probability | FINITE_REGULAR_FACTS_PROBABILITY_PROXY |
+| C3 calibration and missing mass | FINITE_CALIBRATION_CONSTRUCTION_PROXY |
+| C4 Markov bound | FINITE_MARKOV_BOUND_PROXY |
+| C5 high-confidence bound | FINITE_HIGH_CONFIDENCE_BOUND_PROXY |
+| C6 missing-mass algebra | FINITE_MISSING_MASS_ALGEBRA_PROXY |
+
+## Metadata-only checks
 
 ~~~bash
-python3 -m py_compile repro/src/innovation.py repro/src/verify_innovation.py repro/src/finalize_gate.py
-python3 repro/src/verify_innovation.py
+python3 -m py_compile repro/src/finalize_gate.py verify_final.py
 python3 repro/src/finalize_gate.py
+python3 verify_final.py
 ~~~
 
-## Not reproduced
-
-General K-sparsity and Regular Facts proofs, arbitrary posterior
-meta-distributions, nonzero-miscalibration cases, n-gram training, semantic
-innovation, human/model-judge experiments, and the paper's generated outputs
-are outside this finite audit.
+The standardization pass does not run repro/src/verify_innovation.py or any
+author implementation. General probabilistic proofs, arbitrary posterior
+meta-distributions, nonzero-miscalibration cases, and n-gram/semantic/
+human-model-judge experiments remain outside the audit.

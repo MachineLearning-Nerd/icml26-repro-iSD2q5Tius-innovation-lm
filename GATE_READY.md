@@ -1,16 +1,17 @@
-# Publication gate — iSD2q5Tius
+# Gate readiness — innovation audit
 
-This repository is ready for publication as a **scoped independent audit**.
-It is not a full reproduction of the paper.
+This repository is ready only for a conservative, documentation-level gate.
 
-| Gate condition | Required | Observed |
-|---|---:|---:|
-| Finite proxy diagnostics pass | 6/6 | 6/6 |
-| Paper-level claims independently verified | 0/6 | 0/6 |
-| Section 5 empirical exploration | not reproduced | NOT_REPRODUCED |
-| Overall status | INCONCLUSIVE | INCONCLUSIVE |
+## Required conditions
 
-The authoritative generated files are outputs/verdict.json,
-outputs/gate.json, and publication_gate.json. Run
-repro/src/finalize_gate.py after rerunning the verifier to confirm the counts
-and status labels.
+- outputs/verdict.json contains all six expected claim records.
+- Every finite status matches the source verdict.
+- Six of six finite diagnostics and zero of six paper claims are recorded.
+- The scoped evidence manifest records 10/12 supported points.
+- overall_status remains INCONCLUSIVE.
+- current_score_claim is false and publication_allowed is false.
+- verify_final.py passes locally and in a fresh clone.
+
+publication_gate_passed means that the documentation metadata is internally
+consistent. It does not mean that the paper's conditional framework, proofs, or
+empirical experiments have been reproduced.

@@ -1,0 +1,19 @@
+{
+  "repository": "icml26-innovation-hallucination",
+  "legacy_repository": "icml26-repro-iSD2q5Tius-innovation-lm",
+  "paper": "2605.26808",
+  "collection_anchor": "iSD2q5Tius",
+  "mode": "documentation_only",
+  "scientific_runner_executed_by_standardization_pass": false,
+  "finite_proxy_diagnostics_passed": 6,
+  "finite_proxy_diagnostics_total": 6,
+  "evidence_points_supported": 10,
+  "evidence_points_total": 12,
+  "paper_claims_verified": 0,
+  "paper_claims_total": 6,
+  "current_score_claim": false,
+  "publication_allowed": false,
+  "canonical_branch": "main",
+  "published_branch_count": 1,
+  "canonical_identity": "MachineLearning-Nerd <MachineLearning-Nerd@users.noreply.github.com>"
+}

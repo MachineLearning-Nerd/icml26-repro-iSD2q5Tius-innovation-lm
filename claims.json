@@ -1,0 +1,70 @@
+{
+  "paper": {
+    "title": "Innovation: An Almost Characterization of Hallucination",
+    "authors": [
+      "Nishant P. Das",
+      "Piyush Srivastava"
+    ],
+    "arxiv": "2605.26808",
+    "paper_version": "v1 (2026-05-26)",
+    "collection_anchor": "iSD2q5Tius"
+  },
+  "paper_claims_verified": 0,
+  "paper_claims_total": 6,
+  "claims": [
+    {
+      "id": "C1",
+      "source_key": "C1_innovation_definition",
+      "paper_claim": "Definition 3.1 and Observation 3.2: innovation is positive unseen mass and hallucination implies innovation.",
+      "status": "FINITE_INNOVATION_DEFINITION_PROXY",
+      "paper_claim_verified": false,
+      "producer": "repro/src/verify_innovation.py:claim_c1",
+      "evidence": "outputs/verdict.json:claims.C1_innovation_definition"
+    },
+    {
+      "id": "C2",
+      "source_key": "C2_innovation_implies_hallucination",
+      "paper_claim": "Theorem 3.3: innovation implies hallucination with high probability.",
+      "status": "FINITE_REGULAR_FACTS_PROBABILITY_PROXY",
+      "paper_claim_verified": false,
+      "producer": "repro/src/verify_innovation.py:claim_c2",
+      "evidence": "outputs/verdict.json:claims.C2_innovation_implies_hallucination"
+    },
+    {
+      "id": "C3",
+      "source_key": "C3_calibration_missing_mass",
+      "paper_claim": "Proposition 3.4: calibration plus positive missing mass implies innovation.",
+      "status": "FINITE_CALIBRATION_CONSTRUCTION_PROXY",
+      "paper_claim_verified": false,
+      "producer": "repro/src/verify_innovation.py:claim_c3",
+      "evidence": "outputs/verdict.json:claims.C3_calibration_missing_mass"
+    },
+    {
+      "id": "C4",
+      "source_key": "C4_markov_bound",
+      "paper_claim": "Theorem 4.1: the Markov-style hallucination lower bound.",
+      "status": "FINITE_MARKOV_BOUND_PROXY",
+      "paper_claim_verified": false,
+      "producer": "repro/src/verify_innovation.py:claim_c4",
+      "evidence": "outputs/verdict.json:claims.C4_markov_bound"
+    },
+    {
+      "id": "C5",
+      "source_key": "C5_high_confidence_bound",
+      "paper_claim": "Theorem 4.2: the high-confidence hallucination lower bound.",
+      "status": "FINITE_HIGH_CONFIDENCE_BOUND_PROXY",
+      "paper_claim_verified": false,
+      "producer": "repro/src/verify_innovation.py:claim_c5",
+      "evidence": "outputs/verdict.json:claims.C5_high_confidence_bound"
+    },
+    {
+      "id": "C6",
+      "source_key": "C6_missing_mass_innovation",
+      "paper_claim": "Proposition 4.3: missing mass lower-bounds innovation.",
+      "status": "FINITE_MISSING_MASS_ALGEBRA_PROXY",
+      "paper_claim_verified": false,
+      "producer": "repro/src/verify_innovation.py:claim_c6",
+      "evidence": "outputs/verdict.json:claims.C6_missing_mass_innovation"
+    }
+  ]
+}
